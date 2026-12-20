@@ -16,7 +16,6 @@ import { projectsData } from '../../data/projects'
 import { projects3DData } from '../../data/projects3d'
 import { projectsDesignData, designCategoriesData } from '../../data/projectsDesign'
 import { featuredWebsites } from '../../data/websiteProjects'
-import ResumeSection from './ResumeSection'
 import { cn } from '../../utils/cn'
 
 import canvaIcon from '../../assets/tools/canva.svg'
@@ -777,12 +776,6 @@ export default function SelectedWorks() {
             </div>
           </motion.div>
         )}
-
-        {/* ========================================================== */}
-        {/* 2. DAFTAR RIWAYAT HIDUP (CURRICULUM VITAE) SECTION         */}
-        {/* ========================================================== */}
-        <ResumeSection />
-
 
       </div>
     </section>
