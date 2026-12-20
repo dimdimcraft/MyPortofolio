@@ -24,6 +24,18 @@ import gatePalestinaRun from '../assets/DESIGN/Event Gate & Entrance Design/2.we
 import posterAgakLaen from '../assets/DESIGN/Poster Art & Creative Experiments/POSTER AGAK LAEN 2.webp'
 import posterTwilight from '../assets/DESIGN/Poster Art & Creative Experiments/TWILLIGHT.webp'
 
+// 5. SOSIAL MEDIA DESIGN (@ofc.foru)
+import foruMockupHp from '../assets/DESIGN/Sosial Media Design/mockup-hp.webp'
+import foruFeed1 from '../assets/DESIGN/Sosial Media Design/1.webp'
+import foruFeed2 from '../assets/DESIGN/Sosial Media Design/2.webp'
+import foruFeed3 from '../assets/DESIGN/Sosial Media Design/3.webp'
+import foruFeed4 from '../assets/DESIGN/Sosial Media Design/4.webp'
+import foruFeed5 from '../assets/DESIGN/Sosial Media Design/5.webp'
+import foruFeed6 from '../assets/DESIGN/Sosial Media Design/6.webp'
+import foruFeed7 from '../assets/DESIGN/Sosial Media Design/7.webp'
+import foruFeed8 from '../assets/DESIGN/Sosial Media Design/8.webp'
+import foruFeed9 from '../assets/DESIGN/Sosial Media Design/9.webp'
+
 // Empat kategori utama sesuai struktur folder fisik di src/assets/DESIGN
 export const designCategoriesData = [
   {
@@ -114,7 +126,7 @@ export const designCategoriesData = [
   {
     id: 'social-media-editorial',
     folderName: 'Social Media & Editorial Design',
-    title: 'Social Media & Editorial Design',
+    title: 'Editorial Design',
     badge: 'KATEGORI 02',
     scope: 'Feed Instagram • Carousel Edukasi • Kampanye Digital',
     summary: 'Perancangan konten komunikasi visual untuk platform media sosial digital dengan memadukan estetika modern, ilustrasi 3D, copywriting komunikatif, dan efek visual artistik.',
@@ -288,6 +300,126 @@ export const designCategoriesData = [
         format: 'Official Movie Teaser Poster',
         image: posterAgakLaen,
         desc: 'Parodi kreatif poster box office "Agak Laen" dengan siluet lubang kunci ikonik (keyhole composition), ekspresi komikal para karakter, tata teks kredit film jenaka seputar tugas akhir dan dosen pembimbing, serta grading kontras tinggi.'
+      }
+    ]
+  },
+  {
+    id: 'sosial-media-design',
+    folderName: 'Sosial Media Design',
+    title: 'Sosial Media Design',
+    badge: 'KATEGORI 05',
+    scope: 'Instagram Feed • Carousel Edukasi • Story & Konten Campaign',
+    summary: 'Perancangan konten visual media sosial yang konsisten, komunikatif, dan terstruktur untuk meningkatkan engagement serta memperkuat identitas brand di platform digital.',
+    description: 'Mencakup desain grid feed Instagram, slide carousel informatif, template promo berkala, dan aset visual story dengan hierarki tipografi yang jelas serta palet warna yang selaras dengan karakter audiens.',
+    tools: ['Canva Pro', 'Affinity', 'Inkscape'],
+    deliverables: [
+      'Desain Grid Feed & Carousel Instagram (1:1 & 4:5)',
+      'Konten Instagram Story & Reels Cover (9:16)',
+      'Template Promosi & Pengumuman Campaign',
+      'Visualisasi Microblog & Konten Edukasi Digital',
+      'Penyesuaian Brand Guidelines & Tone Warna Konsisten'
+    ],
+    stats: [
+      { label: 'Total Karya', value: '09 Feeds' },
+      { label: 'Format Desain', value: '3x3 Grid • Portrait 3:4' },
+      { label: 'Platform', value: 'Instagram (@ofc.foru)' },
+      { label: 'Tools Utama', value: 'Canva • Affinity' }
+    ],
+    showcaseImage: foruMockupHp,
+    showcaseCaption: 'Preview Tampilan Grid Instagram @ofc.foru',
+    cardAspect: 'aspect-[3/4] bg-neutral-900',
+    imageFit: 'object-cover',
+    gridCols: 'grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4',
+    items: [
+      {
+        id: 'foru-hello-we-are',
+        title: 'Hello WE ARE — For U Brand Introduction',
+        client: '@ofc.foru (For U Tour 2027)',
+        categoryTag: 'Feed 01 • Brand Intro',
+        year: '2026',
+        format: 'Instagram Feed (3:4)',
+        image: foruFeed1,
+        desc: 'Perkenalan platform dan identitas visual For U dengan mockup laptop dan palet ungu-oranye dinamis.'
+      },
+      {
+        id: 'foru-your-place',
+        title: 'Your Place, Your Experience',
+        client: '@ofc.foru (For U Tour 2027)',
+        categoryTag: 'Feed 02 • Value Proposition',
+        year: '2026',
+        format: 'Instagram Feed (3:4)',
+        image: foruFeed2,
+        desc: 'Pengenalan 3 pilar audiens (Sekolah, Kampus, Komunitas) dengan komposisi tipografi modern dan elemen UI.'
+      },
+      {
+        id: 'foru-coming-soon',
+        title: 'The Experience IS COMING!',
+        client: '@ofc.foru (For U Tour 2027)',
+        categoryTag: 'Feed 03 • Launch Teaser',
+        year: '2026',
+        format: 'Instagram Feed (3:4)',
+        image: foruFeed3,
+        desc: 'Teaser peluncuran tur Januari dengan visual roket luar angkasa dan efek aurora neon.'
+      },
+      {
+        id: 'foru-pick-your-vibe',
+        title: 'PICK YOUR VIBE! — 3 Pilar Acara',
+        client: '@ofc.foru (For U Tour 2027)',
+        categoryTag: 'Feed 04 • Program Highlight',
+        year: '2026',
+        format: 'Instagram Feed (3:4)',
+        image: foruFeed4,
+        desc: 'Tiga kolom pilar vertikal (Music Concert, Family Sport, Public Education) dengan layout bersih dan tegas.'
+      },
+      {
+        id: 'foru-music-concert',
+        title: 'Music Concert — For U Experience',
+        client: '@ofc.foru (For U Tour 2027)',
+        categoryTag: 'Feed 05 • Music Concert',
+        year: '2026',
+        format: 'Instagram Feed (3:4)',
+        image: foruFeed5,
+        desc: 'Visual panggung konser musik dengan kolase foto polaroid dan elemen speaker 3D.'
+      },
+      {
+        id: 'foru-more-than-tour',
+        title: 'More Than Just A Tour',
+        client: '@ofc.foru (For U Tour 2027)',
+        categoryTag: 'Feed 06 • Editorial Overview',
+        year: '2026',
+        format: 'Instagram Feed (3:4)',
+        image: foruFeed6,
+        desc: 'Rangkuman dokumentasi dan misi kegiatan Public Education, Family Sport, serta Music Concert.'
+      },
+      {
+        id: 'foru-family-sport',
+        title: 'Family Sport — For U Experience',
+        client: '@ofc.foru (For U Tour 2027)',
+        categoryTag: 'Feed 07 • Family Sport',
+        year: '2026',
+        format: 'Instagram Feed (3:4)',
+        image: foruFeed7,
+        desc: 'Desain kategori olahraga keluarga dengan frame foto berlapis dan ikon bola 3D.'
+      },
+      {
+        id: 'foru-meaningful-event',
+        title: 'What Makes An Event More Meaningful?',
+        client: '@ofc.foru (For U Tour 2027)',
+        categoryTag: 'Feed 08 • Editorial Carousel',
+        year: '2026',
+        format: 'Instagram Feed (3:4)',
+        image: foruFeed8,
+        desc: 'Cover carousel editorial dengan pertanyaan pemantik dan highlight warna oranye kontras.'
+      },
+      {
+        id: 'foru-public-education',
+        title: 'Public Education — For U Experience',
+        client: '@ofc.foru (For U Tour 2027)',
+        categoryTag: 'Feed 09 • Public Education',
+        year: '2026',
+        format: 'Instagram Feed (3:4)',
+        image: foruFeed9,
+        desc: 'Desain kategori edukasi publik dengan frame foto pembicara seminar dan aksen 3D dinamis.'
       }
     ]
   }

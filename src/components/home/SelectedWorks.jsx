@@ -15,6 +15,7 @@ import {
 import { projectsData } from '../../data/projects'
 import { projects3DData } from '../../data/projects3d'
 import { projectsDesignData, designCategoriesData } from '../../data/projectsDesign'
+import { featuredWebsites } from '../../data/websiteProjects'
 import ResumeSection from './ResumeSection'
 import { cn } from '../../utils/cn'
 
@@ -62,6 +63,12 @@ const aboutFloatingCards = [
 
 export default function SelectedWorks() {
   const [activeCategory, setActiveCategory] = useState('All')
+  const preview3DProjects = ['balairung-ui', 'gbk-basket-hall', 'rakernas-pks']
+    .map((id) => projects3DData.find((p) => p.id === id))
+    .filter(Boolean)
+  const previewWebsites = ['tunas-alquds', 'qupro-indonesia', 'wonderkind-2027']
+    .map((id) => featuredWebsites.find((w) => w.id === id))
+    .filter(Boolean)
   const [active3DPreviewIndex, setActive3DPreviewIndex] = useState(0)
   const [activeDesignPreviewIndex, setActiveDesignPreviewIndex] = useState(0)
   const [activeWebsitePreviewIndex, setActiveWebsitePreviewIndex] = useState(0)
@@ -98,7 +105,7 @@ export default function SelectedWorks() {
     <section id="about" className="py-20 md:py-28 bg-[#FAFAFA] text-[#111111] overflow-hidden scroll-mt-6">
       {/* Anchor for backward compatibility with #selected-works */}
       <div id="selected-works" className="-mt-20 pt-20" />
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
 
         {/* ========================================================== */}
         {/* SECTION HEADER                                            */}
@@ -153,19 +160,19 @@ export default function SelectedWorks() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="relative bg-white rounded-3xl border border-neutral-200/80 p-6 md:p-8 lg:p-10 shadow-sm mb-12 overflow-hidden"
+            className="relative bg-white rounded-3xl border border-neutral-200/80 p-5 sm:p-6 md:p-8 lg:p-10 shadow-sm mb-12 overflow-hidden"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
               {/* Left Column: About Me Greeting, Bio & Tool Logos */}
               <div className="lg:col-span-5 flex flex-col justify-between h-full">
                 <div>
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-[#FFB800]/15 text-[#0A213D] border border-[#FFB800]/40 flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#FFB800]" />
+                  <div className="flex items-center gap-2 mb-3 flex-nowrap">
+                    <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase bg-[#FFB800]/15 text-[#0A213D] border border-[#FFB800]/40 flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                      <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FFB800] shrink-0" />
                       <span>Tentang Saya</span>
                     </span>
-                    <span className="text-xs text-neutral-400 font-mono">
+                    <span className="text-[11px] sm:text-xs text-neutral-400 font-mono whitespace-nowrap">
                       Desainer Visual &amp; Digital
                     </span>
                   </div>
@@ -291,29 +298,29 @@ export default function SelectedWorks() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="relative bg-white rounded-3xl border border-neutral-200/80 p-6 md:p-8 lg:p-10 shadow-sm mb-12 overflow-hidden"
+            className="relative bg-white rounded-3xl border border-neutral-200/80 p-5 sm:p-6 md:p-8 lg:p-10 shadow-sm mb-12 overflow-hidden"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
               {/* Left Column: Project Editorial Information */}
               <div className="lg:col-span-5 flex flex-col justify-between h-full">
                 <div>
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-neutral-100 text-neutral-800 border border-neutral-200">
+                  <div className="flex items-center gap-2 mb-3 flex-nowrap">
+                    <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase bg-neutral-100 text-neutral-800 border border-neutral-200 whitespace-nowrap shrink-0">
                       {activeCategory === '3D Layout' ? '3D Layout' : activeCategory === 'Design' ? 'Design' : activeCategory === 'Website' ? 'Website' : featuredProject.category}
                     </span>
                     {activeCategory !== '3D Layout' && activeCategory !== 'Design' && activeCategory !== 'Website' && (
-                      <span className="text-xs text-neutral-400 font-mono">
+                      <span className="text-[11px] sm:text-xs text-neutral-400 font-mono whitespace-nowrap">
                         {featuredProject.year} • {featuredProject.client}
                       </span>
                     )}
                     {activeCategory === 'Design' && (
-                      <span className="text-xs text-neutral-400 font-mono">
+                      <span className="text-[11px] sm:text-xs text-neutral-400 font-mono whitespace-nowrap">
                         Poster Acara &amp; Konten Editorial
                       </span>
                     )}
                     {activeCategory === 'Website' && (
-                      <span className="text-xs text-neutral-400 font-mono">
+                      <span className="text-[11px] sm:text-xs text-neutral-400 font-mono whitespace-nowrap">
                         Website Klien &amp; 58 Arsip Proyek
                       </span>
                     )}
@@ -481,8 +488,8 @@ export default function SelectedWorks() {
                     <AnimatePresence mode="wait">
                       <motion.img
                         key={active3DPreviewIndex}
-                        src={projects3DData[active3DPreviewIndex]?.coverImage}
-                        alt={projects3DData[active3DPreviewIndex]?.title}
+                        src={preview3DProjects[active3DPreviewIndex]?.coverImage}
+                        alt={preview3DProjects[active3DPreviewIndex]?.title}
                         initial={{ opacity: 0, scale: 1.04 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0 }}
@@ -499,7 +506,7 @@ export default function SelectedWorks() {
                       <div className="bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full border border-neutral-200/80 shadow-md flex items-center gap-2 text-xs font-bold text-[#0A213D]">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                         <span className="truncate max-w-[200px] sm:max-w-none">
-                          {projects3DData[active3DPreviewIndex]?.title}
+                          {preview3DProjects[active3DPreviewIndex]?.title}
                         </span>
                       </div>
 
@@ -514,7 +521,7 @@ export default function SelectedWorks() {
 
                     {/* Floating mini highlight cards on the right */}
                     <div className="absolute right-3 sm:right-4 top-14 bottom-4 flex flex-col justify-center gap-2 pointer-events-none z-10 max-w-[210px] sm:max-w-[230px]">
-                      {projects3DData.slice(0, 3).map((hl, idx) => (
+                      {preview3DProjects.map((hl, idx) => (
                         <button
                           key={hl.id}
                           type="button"
@@ -588,23 +595,26 @@ export default function SelectedWorks() {
                     </div>
 
                     {/* Floating mini highlight cards on the right */}
-                    <div className="absolute right-3 sm:right-4 top-14 bottom-4 flex flex-col justify-center gap-1.5 sm:gap-2 pointer-events-none z-10 max-w-[210px] sm:max-w-[230px]">
-                      {designCategoriesData.map((cat, idx) => {
+                    <div className="absolute right-3 sm:right-4 top-14 bottom-4 flex flex-col justify-center gap-2 pointer-events-none z-10 max-w-[210px] sm:max-w-[230px]">
+                      {['event-promotional', 'sosial-media-design'].map((targetId, idx) => {
+                        const fullIdx = designCategoriesData.findIndex((c) => c.id === targetId)
+                        if (fullIdx === -1) return null
+                        const cat = designCategoriesData[fullIdx]
+                        if (cat.items.length === 0) return null
+
                         const catStartIndex = designCategoriesData
-                          .slice(0, idx)
+                          .slice(0, fullIdx)
                           .reduce((acc, c) => acc + c.items.length, 0)
-                        const shortTitles = [
-                          'Event & Promotion',
-                          'Social & Editorial',
-                          'Gate & Entrance',
-                          'Poster Art & Parody'
-                        ]
-                        const subtitles = [
-                          `${cat.items.length} Poster Event & Konser`,
-                          `${cat.items.length} Feed & Konten Medsos`,
-                          `${cat.items.length} Gerbang & Gantry Event`,
-                          `${cat.items.length} Poster Seni & Film`
-                        ]
+                        const metaById = {
+                          'event-promotional': {
+                            title: 'Event & Promotion',
+                            subtitle: `${cat.items.length} Poster Event & Konser`
+                          },
+                          'sosial-media-design': {
+                            title: 'Sosial Media Design',
+                            subtitle: `${cat.items.length} Feed Grid @ofc.foru`
+                          }
+                        }
                         const isSelected =
                           activeDesignPreviewIndex >= catStartIndex &&
                           activeDesignPreviewIndex < catStartIndex + cat.items.length
@@ -625,19 +635,14 @@ export default function SelectedWorks() {
                             <img
                               src={cat.items[0]?.image}
                               alt={cat.title}
-                              className={cn(
-                                'w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-neutral-200/80 shrink-0 shadow-2xs',
-                                cat.folderName === 'Event Gate & Entrance Design'
-                                  ? 'object-contain bg-neutral-900 p-0.5'
-                                  : 'object-cover'
-                              )}
+                              className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-neutral-200/80 shrink-0 shadow-2xs object-cover"
                             />
                             <div className="min-w-0 pr-1">
                               <p className="text-[10px] sm:text-[11px] font-bold text-neutral-900 leading-snug tracking-tight truncate">
-                                {shortTitles[idx] || cat.title}
+                                {metaById[cat.id]?.title || cat.title}
                               </p>
                               <p className="text-[8px] sm:text-[9px] text-neutral-500 leading-snug font-medium truncate">
-                                {subtitles[idx] || `${cat.items.length} Karya`}
+                                {metaById[cat.id]?.subtitle || `${cat.items.length} Karya`}
                               </p>
                             </div>
                           </button>
@@ -650,80 +655,30 @@ export default function SelectedWorks() {
                 <div className="lg:col-span-7 relative">
                   <div className="relative aspect-[16/11] md:aspect-[16/10] rounded-2xl overflow-hidden border border-neutral-200/90 bg-neutral-900 shadow-inner group">
                     <AnimatePresence mode="wait">
-                      <motion.div
+                      <motion.img
                         key={activeWebsitePreviewIndex}
-                        initial={{ opacity: 0, scale: 1.02 }}
+                        src={previewWebsites[activeWebsitePreviewIndex]?.previewImage}
+                        alt={previewWebsites[activeWebsitePreviewIndex]?.name}
+                        initial={{ opacity: 0, scale: 1.03 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.35 }}
-                        className={cn(
-                          'w-full h-full flex flex-col justify-between p-6 sm:p-8 text-white relative',
-                          activeWebsitePreviewIndex === 0
-                            ? 'bg-gradient-to-br from-[#1A1612] via-[#2A231C] to-[#17130F]'
-                            : activeWebsitePreviewIndex === 1
-                              ? 'bg-gradient-to-br from-[#0B1526] via-[#10223E] to-[#0A172D]'
-                              : 'bg-gradient-to-br from-[#0A213D] via-[#132E50] to-[#0D1C2E]'
-                        )}
-                      >
-                        {/* Browser Chrome header */}
-                        <div className="flex items-center justify-between text-xs font-mono pb-4 border-b border-white/10 relative z-10">
-                          <div className="flex items-center gap-1.5">
-                            <span className="w-2.5 h-2.5 rounded-full bg-rose-400/80" />
-                            <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-                            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-                          </div>
-                          <span className="text-white/60 text-[11px] font-mono">
-                            {activeWebsitePreviewIndex === 0
-                              ? 'cabinafurniture.com'
-                              : activeWebsitePreviewIndex === 1
-                                ? 'apartemenbranzmegakuningan.com'
-                                : '58-websites-archive.directory'}
-                          </span>
-                        </div>
-
-                        {/* Center Stage */}
-                        <div className="my-auto text-left max-w-sm relative z-10">
-                          <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-[#FFB800] text-[#0A213D] font-bold inline-block mb-2">
-                            {activeWebsitePreviewIndex === 0
-                              ? 'Featured 01 — Furniture'
-                              : activeWebsitePreviewIndex === 1
-                                ? 'Featured 02 — Property'
-                                : 'Archive — 8 Sektor'}
-                          </span>
-                          <h4 className="text-xl sm:text-2xl font-black text-white mb-2 leading-tight">
-                            {activeWebsitePreviewIndex === 0
-                              ? 'Cabin Furniture'
-                              : activeWebsitePreviewIndex === 1
-                                ? 'Apartemen Branz Mega Kuningan'
-                                : '58 Website Projects Archive'}
-                          </h4>
-                          <p className="text-xs text-neutral-300 line-clamp-2 leading-relaxed">
-                            {activeWebsitePreviewIndex === 0
-                              ? 'Proyek website bisnis di sektor furnitur dan interior kustom.'
-                              : activeWebsitePreviewIndex === 1
-                                ? 'Proyek website properti untuk presentasi dan pemasaran unit apartemen.'
-                                : 'Beyond selected projects: 58 domain arsip historis periode 2024–2025.'}
-                          </p>
-                        </div>
-
-                        {/* Bottom Bar */}
-                        <div className="flex items-center justify-between text-xs pt-4 border-t border-white/10 relative z-10">
-                          <span className="text-[11px] font-mono text-neutral-400">
-                            {activeWebsitePreviewIndex === 2 ? '58 Domain Terverifikasi' : 'WordPress & Elementor'}
-                          </span>
-                          <Link
-                            to="/work/website-portfolio"
-                            className="inline-flex items-center gap-1.5 font-bold text-[#FFB800] hover:text-white transition-colors"
-                          >
-                            <span>Lihat Detail</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                          </Link>
-                        </div>
-                      </motion.div>
+                        className="w-full h-full object-cover object-top group-hover:scale-102 transition-transform duration-700 ease-out"
+                      />
                     </AnimatePresence>
 
-                    {/* Top Bar Link */}
-                    <div className="absolute top-3 sm:top-4 right-3 sm:right-4 z-20">
+                    {/* Subtle Gradient Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/30 pointer-events-none" />
+
+                    {/* Top Bar inside preview */}
+                    <div className="absolute top-3 sm:top-4 left-3 sm:left-4 right-3 sm:right-4 flex items-center justify-between z-10">
+                      <div className="bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full border border-neutral-200/80 shadow-md flex items-center gap-2 text-xs font-bold text-[#0A213D]">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="truncate max-w-[180px] sm:max-w-none">
+                          {previewWebsites[activeWebsitePreviewIndex]?.domain}
+                        </span>
+                      </div>
+
                       <Link
                         to="/work/website-portfolio"
                         className="bg-black/60 hover:bg-black/85 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 text-white text-[11px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-md"
@@ -735,32 +690,30 @@ export default function SelectedWorks() {
 
                     {/* Floating mini highlight cards on the right */}
                     <div className="absolute right-3 sm:right-4 top-14 bottom-4 flex flex-col justify-center gap-2 pointer-events-none z-10 max-w-[210px] sm:max-w-[230px]">
-                      {[
-                        { index: 0, title: 'Cabin Furniture', subtitle: 'Katalog Web & Furnitur' },
-                        { index: 1, title: 'Branz Mega Kuningan', subtitle: 'Showcase Properti Mewah' },
-                        { index: 2, title: '58 Web Archive', subtitle: '8 Industri (2024–2025)' }
-                      ].map((hl, idx) => (
+                      {previewWebsites.map((site, idx) => (
                         <button
-                          key={idx}
+                          key={site.id}
                           type="button"
-                          onClick={() => setActiveWebsitePreviewIndex(hl.index)}
+                          onClick={() => setActiveWebsitePreviewIndex(idx)}
                           className={cn(
                             'bg-white/95 backdrop-blur-md p-2 rounded-xl border border-neutral-200/90 shadow-xl shadow-black/20 flex items-center gap-2.5 pointer-events-auto hover:scale-102 transition-all cursor-pointer text-left',
-                            activeWebsitePreviewIndex === hl.index
+                            activeWebsitePreviewIndex === idx
                               ? 'ring-2 ring-[#FFB800] shadow-amber-500/25 bg-amber-50/90'
                               : 'opacity-85 hover:opacity-100',
                             idx === 1 ? '-translate-x-1.5 sm:-translate-x-2' : ''
                           )}
                         >
-                          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-[#0A213D] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
-                            {idx === 0 ? 'CF' : idx === 1 ? 'BMK' : '58+'}
-                          </div>
+                          <img
+                            src={site.previewImage}
+                            alt={site.name}
+                            className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg object-cover object-top border border-neutral-200/80 shrink-0 shadow-2xs"
+                          />
                           <div className="min-w-0 pr-1">
                             <p className="text-[10px] sm:text-[11px] font-bold text-neutral-900 leading-snug tracking-tight truncate">
-                              {hl.title}
+                              {site.name}
                             </p>
                             <p className="text-[9px] text-neutral-500 leading-snug font-medium truncate">
-                              {hl.subtitle}
+                              {site.domain}
                             </p>
                           </div>
                         </button>

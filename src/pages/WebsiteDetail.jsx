@@ -30,10 +30,9 @@ import {
   Flame
 } from 'lucide-react'
 import Navbar from '../components/layout/Navbar'
+import Footer from '../components/layout/Footer'
 import {
-  websiteHeroStats,
   featuredWebsites,
-  personalPortfolioProject,
   websiteArchiveGroups
 } from '../data/websiteProjects'
 import { cn } from '../utils/cn'
@@ -405,28 +404,6 @@ export default function WebsiteDetail() {
         </div>
 
         {/* ========================================================== */}
-        {/* METADATA STATS CARDS (GRID OF 4 - MATCHING SPEC)           */}
-        {/* ========================================================== */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-20">
-          {websiteHeroStats.map((st, sIdx) => (
-            <div
-              key={sIdx}
-              className="bg-white rounded-2xl border border-neutral-200/90 p-5 shadow-2xs hover:shadow-md transition-shadow"
-            >
-              <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 block mb-1">
-                {st.label}
-              </span>
-              <p className="text-xl sm:text-2xl font-black text-[#0A213D] tracking-tight">
-                {st.value}
-              </p>
-              <p className="text-xs text-neutral-500 mt-1 font-medium">
-                {st.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* ========================================================== */}
         {/* SECTION 1: SELECTED CLIENT WEBSITE PROJECTS                */}
         {/* ========================================================== */}
         <section id="selected-projects" className="mb-24 scroll-mt-24">
@@ -483,55 +460,85 @@ export default function WebsiteDetail() {
 
                   {/* Left Column: Visual Browser Preview Area */}
                   <div className="lg:col-span-7">
-                    <div className={cn(
-                      "relative min-h-[250px] sm:min-h-0 sm:aspect-[16/10] rounded-2xl overflow-hidden border border-neutral-800 shadow-xl bg-gradient-to-br flex flex-col justify-between p-4 sm:p-7 text-white group",
-                      project.theme.gradient
-                    )}>
-                      {/* Subtle Ambient Glow */}
-                      <div
-                        className="absolute -top-12 -right-12 w-48 h-48 rounded-full blur-3xl opacity-20 pointer-events-none"
-                        style={{ backgroundColor: project.theme.accent }}
-                      />
+                    {project.previewImage ? (
+                      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-neutral-200/90 shadow-xl bg-neutral-100 group">
+                        <img
+                          src={project.previewImage}
+                          alt={`Preview website ${project.name}`}
+                          className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500 ease-out"
+                          loading="lazy"
+                        />
 
-                      {/* Header Inside Visual Mockup */}
-                      <div className="flex items-center justify-between gap-2 relative z-10">
-                        <span className="text-[10px] sm:text-xs font-mono uppercase font-bold tracking-wider px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-white/10 backdrop-blur-md border border-white/15 whitespace-nowrap">
-                          <span className="sm:hidden">{project.category.replace('Website ', '')}</span>
-                          <span className="hidden sm:inline">{project.category}</span>
-                        </span>
-                        <span className="text-[10px] sm:text-xs font-bold text-neutral-300 flex items-center gap-1 shrink-0 whitespace-nowrap bg-black/20 sm:bg-transparent px-2 py-0.5 sm:px-0 sm:py-0 rounded-full">
-                          <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400 shrink-0" />
-                          <span>WordPress Ready</span>
-                        </span>
-                      </div>
-
-                      {/* Center Mockup Stage */}
-                      <div className="my-auto text-center relative z-10 py-3 sm:py-6">
-                        <h4 className="text-xl sm:text-3xl font-black tracking-tight text-white mb-1.5 sm:mb-2">
-                          {project.name}
-                        </h4>
-                        <p className="text-xs sm:text-sm text-neutral-300 max-w-md mx-auto line-clamp-2 leading-relaxed">
-                          {project.description}
-                        </p>
-                      </div>
-
-                      {/* Bottom Mockup Action & Meta Bar */}
-                      <div className="relative z-10 pt-3 sm:pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
-                        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                          <span className="font-mono text-neutral-300 text-[11px] sm:text-xs truncate">{project.domain}</span>
+                        {/* Subtle bottom gradient + Domain Bar */}
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent pt-10 pb-3.5 px-4 flex items-center justify-between gap-2 text-xs">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                            <span className="font-mono text-white text-[11px] sm:text-xs truncate drop-shadow-xs">
+                              {project.domain}
+                            </span>
+                          </div>
+                          <a
+                            href={project.externalUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 font-bold px-3 py-1.5 rounded-full bg-white text-[#0A213D] hover:bg-[#FFB800] transition-colors shadow-md text-[10px] sm:text-xs shrink-0 whitespace-nowrap"
+                          >
+                            <span>Kunjungi Domain</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
                         </div>
-                        <a
-                          href={project.externalUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 font-bold px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-white text-[#0A213D] hover:bg-[#FFB800] transition-colors shadow-sm text-[10px] sm:text-xs shrink-0 whitespace-nowrap"
-                        >
-                          <span>Kunjungi Domain</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
                       </div>
-                    </div>
+                    ) : (
+                      <div className={cn(
+                        "relative min-h-[250px] sm:min-h-0 sm:aspect-[16/10] rounded-2xl overflow-hidden border border-neutral-800 shadow-xl bg-gradient-to-br flex flex-col justify-between p-4 sm:p-7 text-white group",
+                        project.theme.gradient
+                      )}>
+                        {/* Subtle Ambient Glow */}
+                        <div
+                          className="absolute -top-12 -right-12 w-48 h-48 rounded-full blur-3xl opacity-20 pointer-events-none"
+                          style={{ backgroundColor: project.theme.accent }}
+                        />
+
+                        {/* Header Inside Visual Mockup */}
+                        <div className="flex items-center justify-between gap-2 relative z-10">
+                          <span className="text-[10px] sm:text-xs font-mono uppercase font-bold tracking-wider px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-white/10 backdrop-blur-md border border-white/15 whitespace-nowrap">
+                            <span className="sm:hidden">{project.category.replace('Website ', '')}</span>
+                            <span className="hidden sm:inline">{project.category}</span>
+                          </span>
+                          <span className="text-[10px] sm:text-xs font-bold text-neutral-300 flex items-center gap-1 shrink-0 whitespace-nowrap bg-black/20 sm:bg-transparent px-2 py-0.5 sm:px-0 sm:py-0 rounded-full">
+                            <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400 shrink-0" />
+                            <span>WordPress Ready</span>
+                          </span>
+                        </div>
+
+                        {/* Center Mockup Stage */}
+                        <div className="my-auto text-center relative z-10 py-3 sm:py-6">
+                          <h4 className="text-xl sm:text-3xl font-black tracking-tight text-white mb-1.5 sm:mb-2">
+                            {project.name}
+                          </h4>
+                          <p className="text-xs sm:text-sm text-neutral-300 max-w-md mx-auto line-clamp-2 leading-relaxed">
+                            {project.description}
+                          </p>
+                        </div>
+
+                        {/* Bottom Mockup Action & Meta Bar */}
+                        <div className="relative z-10 pt-3 sm:pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
+                          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                            <span className="font-mono text-neutral-300 text-[11px] sm:text-xs truncate">{project.domain}</span>
+                          </div>
+                          <a
+                            href={project.externalUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 font-bold px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-white text-[#0A213D] hover:bg-[#FFB800] transition-colors shadow-sm text-[10px] sm:text-xs shrink-0 whitespace-nowrap"
+                          >
+                            <span>Kunjungi Domain</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* Right Column: Project Information & Specs */}
@@ -554,19 +561,6 @@ export default function WebsiteDetail() {
                       <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-4 sm:mb-6">
                         {project.description}
                       </p>
-
-                      {/* Feature Highlights */}
-                      <div className="space-y-2 mb-4 sm:mb-6">
-                        <span className="text-xs font-mono font-bold text-neutral-400 uppercase tracking-wider block">
-                          Hasil &amp; Fitur Utama:
-                        </span>
-                        {project.highlights.map((hl, hIdx) => (
-                          <div key={hIdx} className="flex items-start gap-2 text-xs text-neutral-700">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                            <span>{hl}</span>
-                          </div>
-                        ))}
-                      </div>
 
                       {/* Technology Pills */}
                       <div className="flex flex-wrap items-center gap-1.5 mb-6 sm:mb-8">
@@ -598,84 +592,6 @@ export default function WebsiteDetail() {
                 </div>
               </motion.article>
             ))}
-          </div>
-        </section>
-
-        {/* ========================================================== */}
-        {/* SECTION 2: PERSONAL PORTFOLIO WEBSITE                      */}
-        {/* ========================================================== */}
-        <section className="mb-24">
-          <div className="bg-gradient-to-br from-[#0A213D] via-[#102B4E] to-[#0A213D] rounded-3xl p-8 sm:p-12 text-white border border-neutral-800 shadow-xl relative overflow-hidden">
-            {/* Ambient Background Blur */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-[#FFB800]/15 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
-              <div className="lg:col-span-7">
-                <div className="flex flex-wrap items-center gap-2.5 mb-4">
-                  <span className="text-xs font-bold font-mono px-3 py-1 rounded-full bg-[#FFB800] text-[#0A213D]">
-                    {personalPortfolioProject.type}
-                  </span>
-                  <span className="text-xs font-mono text-neutral-300">
-                    Role: {personalPortfolioProject.role} ({personalPortfolioProject.period})
-                  </span>
-                </div>
-
-                <h3 className="text-3xl sm:text-4xl font-black tracking-tight text-white mb-4">
-                  {personalPortfolioProject.title}
-                </h3>
-
-                <p className="text-sm sm:text-base text-neutral-300 leading-relaxed mb-6 max-w-2xl">
-                  {personalPortfolioProject.description}
-                </p>
-
-                {/* Features List */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-8">
-                  {personalPortfolioProject.features.map((feat, fIdx) => (
-                    <div key={fIdx} className="flex items-start gap-2 text-xs text-neutral-300">
-                      <Sparkles className="w-3.5 h-3.5 text-[#FFB800] shrink-0 mt-0.5" />
-                      <span>{feat}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Tags */}
-                <div className="flex flex-wrap items-center gap-2">
-                  {personalPortfolioProject.categoryTags.map((tag, tIdx) => (
-                    <span
-                      key={tIdx}
-                      className="text-xs font-mono bg-white/10 backdrop-blur-md text-white px-3 py-1 rounded-full border border-white/15"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Interactive Status Box */}
-              <div className="lg:col-span-5 flex flex-col items-center justify-center">
-                <div className="w-full max-w-sm bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/15 text-center shadow-lg">
-                  <div className="w-12 h-12 rounded-2xl bg-[#FFB800] text-[#0A213D] flex items-center justify-center mx-auto mb-4 font-black text-xl shadow-md">
-                    A
-                  </div>
-                  <h4 className="text-base font-bold text-white mb-1">
-                    Live Active Deployment
-                  </h4>
-                  <p className="text-xs text-neutral-300 mb-5">
-                    Halaman portofolio digital interaktif yang saat ini sedang Anda jelajahi.
-                  </p>
-                  <Link
-                    to="/"
-                    className="inline-flex items-center gap-2 bg-white text-[#0A213D] font-bold text-xs px-5 py-2.5 rounded-full hover:bg-[#FFB800] transition-colors shadow-sm"
-                  >
-                    <span>Eksplorasi Beranda Utama</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-
-            </div>
           </div>
         </section>
 
@@ -1021,20 +937,16 @@ export default function WebsiteDetail() {
         </div>
       </main>
 
-      {/* Minimal Footer */}
-      <footer className="border-t border-neutral-200 py-10 bg-[#0A213D] text-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-neutral-400">
-          <p>
-            &copy; {new Date().getFullYear()} Aji — Visual &amp; Digital Designer.
-          </p>
-          <div className="flex gap-4">
-            <Link to="/" className="hover:text-[#FFB800] transition-colors">Beranda</Link>
-            <Link to="/work/3d-portfolio" className="hover:text-[#FFB800] transition-colors">3D Layout</Link>
-            <Link to="/work/design-portfolio" className="hover:text-[#FFB800] transition-colors">Design</Link>
-            <Link to="/#contact" className="hover:text-[#FFB800] transition-colors">Kontak</Link>
-          </div>
-        </div>
-      </footer>
+      {/* Minimal Footer with Social Icons */}
+      <Footer
+        subtitle="Visual & Digital Designer — WordPress Development & UI Engineering"
+        links={[
+          { label: 'Beranda', to: '/' },
+          { label: '3D Layout', to: '/work/3d-portfolio' },
+          { label: 'Design', to: '/work/design-portfolio' },
+          { label: 'Kontak', to: '/#contact' },
+        ]}
+      />
     </div>
   )
 }

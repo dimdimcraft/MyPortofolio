@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -14,7 +14,6 @@ import {
   ChevronRight,
   X,
   MapPin,
-  CheckCircle2,
   ExternalLink,
   Compass,
   Calendar,
@@ -22,112 +21,19 @@ import {
   Eye
 } from 'lucide-react'
 import Navbar from '../components/layout/Navbar'
+import Footer from '../components/layout/Footer'
 import { projects3DData } from '../data/projects3d'
-import { cn } from '../utils/cn'
 import sketchupIcon from '../assets/tools/sketchup.svg'
 import enscapeIcon from '../assets/tools/enscape.svg'
 import blenderIcon from '../assets/tools/blender.svg'
 
 export default function Project3DDetail() {
-  const [selectedProject, setSelectedProject] = useState('all')
   const [activeImageModal, setActiveImageModal] = useState(null) // { projectTitle, images, currentIndex }
-
-  // Horizontal scroll tabs state & refs
-  const tabsRef = useRef(null)
-  const [canScrollLeft, setCanScrollLeft] = useState(false)
-  const [canScrollRight, setCanScrollRight] = useState(true)
-  const isDownRef = useRef(false)
-  const startXRef = useRef(0)
-  const scrollLeftRef = useRef(0)
-  const hasDraggedRef = useRef(false)
-
-  const checkTabsScroll = () => {
-    if (!tabsRef.current) return
-    const { scrollLeft, scrollWidth, clientWidth } = tabsRef.current
-    setCanScrollLeft(scrollLeft > 6)
-    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 6)
-  }
-
-  useEffect(() => {
-    const el = tabsRef.current
-    if (!el) return
-
-    checkTabsScroll()
-
-    const handleScroll = () => checkTabsScroll()
-
-    // Smooth horizontal wheel scroll
-    const handleWheel = (e) => {
-      if (Math.abs(e.deltaY) > 0) {
-        const atLeft = el.scrollLeft <= 0 && e.deltaY < 0
-        const atRight = el.scrollLeft >= el.scrollWidth - el.clientWidth && e.deltaY > 0
-        if (!atLeft && !atRight) {
-          e.preventDefault()
-          el.scrollLeft += e.deltaY * 0.9
-        }
-      }
-    }
-
-    el.addEventListener('scroll', handleScroll, { passive: true })
-    el.addEventListener('wheel', handleWheel, { passive: false })
-    window.addEventListener('resize', checkTabsScroll)
-
-    return () => {
-      el.removeEventListener('scroll', handleScroll)
-      el.removeEventListener('wheel', handleWheel)
-      window.removeEventListener('resize', checkTabsScroll)
-    }
-  }, [])
-
-  const scrollTabs = (direction) => {
-    if (!tabsRef.current) return
-    const offset = direction === 'left' ? -280 : 280
-    tabsRef.current.scrollBy({ left: offset, behavior: 'smooth' })
-  }
-
-  const handleMouseDown = (e) => {
-    if (!tabsRef.current) return
-    isDownRef.current = true
-    hasDraggedRef.current = false
-    startXRef.current = e.pageX - tabsRef.current.offsetLeft
-    scrollLeftRef.current = tabsRef.current.scrollLeft
-  }
-
-  const handleMouseLeave = () => {
-    isDownRef.current = false
-  }
-
-  const handleMouseUp = () => {
-    isDownRef.current = false
-  }
-
-  const handleMouseMove = (e) => {
-    if (!isDownRef.current || !tabsRef.current) return
-    const x = e.pageX - tabsRef.current.offsetLeft
-    const walk = x - startXRef.current
-    if (Math.abs(walk) > 4) {
-      hasDraggedRef.current = true
-    }
-    tabsRef.current.scrollLeft = scrollLeftRef.current - walk
-  }
-
-  const handleTabClick = (id) => {
-    if (hasDraggedRef.current) {
-      hasDraggedRef.current = false
-      return
-    }
-    setSelectedProject(id)
-  }
 
   // Scroll to top on page load
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
-
-  // Filter projects if specific one selected
-  const displayedProjects = selectedProject === 'all'
-    ? projects3DData
-    : projects3DData.filter((p) => p.id === selectedProject)
 
   // Lightbox handlers
   const openLightbox = (projectTitle, images, index) => {
@@ -380,109 +286,25 @@ export default function Project3DDetail() {
           </div>
         </div>
 
-        {/* Project Selector Tabs */}
+        {/* Project List Header */}
         <div id="project-selector" className="mb-10 scroll-mt-28">
-          <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
+          <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
               <span className="text-xs font-mono uppercase tracking-wider text-neutral-400">Daftar Proyek 3D</span>
               <h2 className="text-xl md:text-2xl font-bold text-neutral-900 tracking-tight">
-                Pilih Proyek Tata Ruang
+                Eksplorasi Proyek Tata Ruang
               </h2>
             </div>
 
-            <div className="flex items-center gap-2.5">
-              <span className="text-xs font-mono text-neutral-500 bg-neutral-100 px-3 py-1.5 rounded-full border border-neutral-200/60">
-                Menampilkan {displayedProjects.length} dari 6 Proyek
-              </span>
-
-              {/* Prev / Next Scroll Buttons */}
-              <div className="flex items-center gap-1 bg-neutral-100/80 p-1 rounded-full border border-neutral-200/80">
-                <button
-                  type="button"
-                  onClick={() => scrollTabs('left')}
-                  disabled={!canScrollLeft}
-                  aria-label="Scroll ke kiri"
-                  className={cn(
-                    'w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer',
-                    canScrollLeft
-                      ? 'bg-white text-[#0A213D] shadow-2xs hover:bg-[#FFB800] hover:text-[#0A213D]'
-                      : 'text-neutral-300 opacity-40 cursor-not-allowed'
-                  )}
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollTabs('right')}
-                  disabled={!canScrollRight}
-                  aria-label="Scroll ke kanan"
-                  className={cn(
-                    'w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer',
-                    canScrollRight
-                      ? 'bg-white text-[#0A213D] shadow-2xs hover:bg-[#FFB800] hover:text-[#0A213D]'
-                      : 'text-neutral-300 opacity-40 cursor-not-allowed'
-                  )}
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Scrollable Tabs Wrapper with subtle Left/Right Fade Gradients */}
-          <div className="relative group/tabs">
-            {/* Left fade gradient */}
-            {canScrollLeft && (
-              <div className="absolute left-0 top-0 bottom-3 w-8 sm:w-12 bg-gradient-to-r from-[#FDFDFD] via-[#FDFDFD]/90 to-transparent pointer-events-none z-10" />
-            )}
-
-            {/* Right fade gradient */}
-            {canScrollRight && (
-              <div className="absolute right-0 top-0 bottom-3 w-8 sm:w-12 bg-gradient-to-l from-[#FDFDFD] via-[#FDFDFD]/90 to-transparent pointer-events-none z-10" />
-            )}
-
-            <div
-              ref={tabsRef}
-              onMouseDown={handleMouseDown}
-              onMouseLeave={handleMouseLeave}
-              onMouseUp={handleMouseUp}
-              onMouseMove={handleMouseMove}
-              className="flex items-center gap-2 overflow-x-auto pb-3 pt-1 scroll-smooth select-none cursor-grab active:cursor-grabbing [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:bg-neutral-300 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-neutral-400 [&::-webkit-scrollbar-track]:bg-neutral-100/60 [&::-webkit-scrollbar-track]:rounded-full"
-            >
-              <button
-                type="button"
-                onClick={() => handleTabClick('all')}
-                className={cn(
-                  'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer select-none',
-                  selectedProject === 'all'
-                    ? 'bg-[#0A213D] text-white shadow-sm ring-2 ring-[#0A213D]/20'
-                    : 'bg-white text-neutral-600 hover:text-neutral-900 border border-neutral-200 hover:bg-neutral-50'
-                )}
-              >
-                Semua Proyek (6)
-              </button>
-              {projects3DData.map((proj) => (
-                <button
-                  key={proj.id}
-                  type="button"
-                  onClick={() => handleTabClick(proj.id)}
-                  className={cn(
-                    'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer select-none',
-                    selectedProject === proj.id
-                      ? 'bg-[#0A213D] text-white shadow-sm ring-2 ring-[#0A213D]/20'
-                      : 'bg-white text-neutral-600 hover:text-neutral-900 border border-neutral-200 hover:bg-neutral-50'
-                  )}
-                >
-                  {proj.title}
-                </button>
-              ))}
-            </div>
+            <span className="text-xs font-mono text-neutral-500 bg-neutral-100 px-3 py-1.5 rounded-full border border-neutral-200/60">
+              Menampilkan {projects3DData.length} Proyek
+            </span>
           </div>
         </div>
 
         {/* List of 6 Projects */}
         <div className="space-y-16">
-          {displayedProjects.map((project, index) => (
+          {projects3DData.map((project, index) => (
             <motion.section
               key={project.id}
               initial={{ opacity: 0, y: 30 }}
@@ -537,30 +359,13 @@ export default function Project3DDetail() {
               </div>
 
               {/* Context & Description Paragraphs */}
-              <div className="py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div className="lg:col-span-7">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-bold mb-2">
-                    Konteks &amp; Perencanaan Tata Ruang
-                  </h4>
-                  <p className="text-sm sm:text-base text-neutral-700 leading-relaxed">
-                    {project.context}
-                  </p>
-                </div>
-
-                <div className="lg:col-span-5 bg-neutral-50/80 rounded-2xl p-4 sm:p-5 border border-neutral-200/70">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-500 font-bold mb-3 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#FFB800]" />
-                    <span>Fitur &amp; Elemen Spatial Utama</span>
-                  </h4>
-                  <ul className="space-y-2">
-                    {project.highlights.map((hl, hlIdx) => (
-                      <li key={hlIdx} className="text-xs sm:text-sm text-neutral-700 flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                        <span>{hl}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <div className="py-6">
+                <h4 className="text-xs font-mono uppercase tracking-wider text-neutral-400 font-bold mb-2">
+                  Konteks &amp; Perencanaan Tata Ruang
+                </h4>
+                <p className="text-sm sm:text-base text-neutral-700 leading-relaxed max-w-4xl">
+                  {project.context}
+                </p>
               </div>
 
               {/* 3D Visual Showcase Grid (3 Images per Folder) */}
@@ -724,19 +529,17 @@ export default function Project3DDetail() {
         )}
       </AnimatePresence>
 
-      {/* Footer */}
-      <footer className="border-t border-neutral-200 py-10 bg-[#0A213D] text-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-neutral-400">
-          <p>
-            &copy; {new Date().getFullYear()} Aji — 3D Event Spaces &amp; Spatial Visualizer.
-          </p>
-          <div className="flex gap-4">
-            <Link to="/" className="hover:text-[#FFB800] transition-colors">Beranda</Link>
-            <Link to="/#about" className="hover:text-[#FFB800] transition-colors">Tentang &amp; Portofolio</Link>
-            <Link to="/#contact" className="hover:text-[#FFB800] transition-colors">Kontak</Link>
-          </div>
-        </div>
-      </footer>
+      {/* Footer with Social Icons */}
+      <Footer
+        subtitle="Visual & Digital Designer — 3D Event Spaces & Spatial Visualizer"
+        links={[
+          { label: 'Beranda', to: '/' },
+          { label: 'Tentang & Portofolio', to: '/#about' },
+          { label: 'Design', to: '/work/design-portfolio' },
+          { label: 'Website', to: '/work/website-portfolio' },
+          { label: 'Kontak', to: '/#contact' },
+        ]}
+      />
     </div>
   )
 }

@@ -11,7 +11,6 @@ import {
   ChevronLeft,
   ChevronRight,
   X,
-  CheckCircle2,
   Calendar,
   Eye,
   FileImage,
@@ -21,6 +20,7 @@ import {
   Sparkle
 } from 'lucide-react'
 import Navbar from '../components/layout/Navbar'
+import Footer from '../components/layout/Footer'
 import { designCategoriesData } from '../data/projectsDesign'
 import { cn } from '../utils/cn'
 import canvaIcon from '../assets/tools/canva.svg'
@@ -472,6 +472,7 @@ export default function ProjectDesignDetail() {
                     case 'event-promotional':
                       return <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFB800] shrink-0" />
                     case 'social-editorial':
+                    case 'sosial-media-design':
                       return <Share2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFB800] shrink-0" />
                     case 'gate-entrance':
                       return <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFB800] shrink-0" />
@@ -484,7 +485,7 @@ export default function ProjectDesignDetail() {
 
                 const getShortTitle = (title) => {
                   if (title.includes('Event & Promotional')) return 'Event & Promo'
-                  if (title.includes('Social Media')) return 'Social Media'
+                  if (title.includes('Editorial Design')) return 'Editorial Design'
                   if (title.includes('Event Gate')) return 'Gate & Entrance'
                   if (title.includes('Poster Art')) return 'Poster Art'
                   return title
@@ -553,20 +554,6 @@ export default function ProjectDesignDetail() {
                     {category.description}
                   </p>
                 </div>
-
-                {/* Deliverables Pills */}
-                <div className="mt-6 pt-5 border-t border-neutral-100/80 flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-mono text-neutral-400 font-medium mr-1">Ruang Lingkup &amp; Output:</span>
-                  {category.deliverables.map((del, dIdx) => (
-                    <span
-                      key={dIdx}
-                      className="inline-flex items-center gap-1.5 text-xs bg-neutral-100 text-neutral-700 px-3 py-1 rounded-full font-medium"
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>{del}</span>
-                    </span>
-                  ))}
-                </div>
               </div>
 
               {/* Gallery Title & Indicator */}
@@ -585,58 +572,145 @@ export default function ProjectDesignDetail() {
                 </span>
               </div>
 
-              {/* Grid of Photos / Artworks */}
-              <div className={cn('grid gap-6', category.gridCols || 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3')}>
-                {category.items.map((item, itemIdx) => (
-                  <div
-                    key={item.id}
-                    onClick={() =>
-                      openLightbox(
-                        `${category.title} — ${item.title}`,
-                        category.items.map((i) => i.image),
-                        itemIdx
-                      )
-                    }
-                    className={cn(
-                      'group relative rounded-2xl overflow-hidden border border-neutral-200/90 shadow-2xs hover:shadow-xl transition-all duration-300 cursor-pointer hover:-translate-y-0.5',
-                      category.cardAspect || 'aspect-[4/5] bg-neutral-900'
-                    )}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className={cn(
-                        'w-full h-full group-hover:scale-103 transition-transform duration-500 ease-out',
-                        category.imageFit || 'object-cover'
+              {/* Grid of Photos / Artworks (with optional right-side Phone Mockup Showcase) */}
+              {category.items.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-neutral-200 bg-neutral-50/70 p-10 text-center text-neutral-500">
+                  <FileImage className="w-8 h-8 text-neutral-300 mx-auto mb-2.5" />
+                  <p className="text-sm font-semibold text-neutral-700">Koleksi karya segera hadir</p>
+                  <p className="text-xs text-neutral-400 mt-1">
+                    Tambahkan gambar ke folder <span className="font-mono text-neutral-600">{category.folderName}</span> untuk menampilkannya di sini.
+                  </p>
+                </div>
+              ) : category.showcaseImage ? (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  {/* Left: 3x3 Feed Grid */}
+                  <div className={cn('lg:col-span-7 grid', category.gridCols || 'grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4')}>
+                    {category.items.map((item, itemIdx) => (
+                      <div
+                        key={item.id}
+                        onClick={() =>
+                          openLightbox(
+                            `${category.title} — ${item.title}`,
+                            category.items.map((i) => i.image),
+                            itemIdx
+                          )
+                        }
+                        className={cn(
+                          'group relative rounded-xl sm:rounded-2xl overflow-hidden border border-neutral-200/90 shadow-2xs hover:shadow-xl transition-all duration-300 cursor-pointer hover:-translate-y-0.5',
+                          category.cardAspect || 'aspect-[3/4] bg-neutral-900'
+                        )}
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className={cn(
+                            'w-full h-full group-hover:scale-103 transition-transform duration-500 ease-out',
+                            category.imageFit || 'object-cover'
+                          )}
+                          loading="lazy"
+                        />
+
+                        {/* Subtle dark gradient overlay on hover */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-between p-3 text-white">
+                          <div className="self-end bg-white/95 text-[#0A213D] p-1.5 rounded-full shadow-md">
+                            <Maximize2 className="w-3 h-3" />
+                          </div>
+                          <div>
+                            <span className="text-[9px] font-mono text-[#FFB800] uppercase font-bold tracking-wider">
+                              {item.categoryTag}
+                            </span>
+                            <p className="text-xs font-bold leading-tight mt-0.5 line-clamp-2">{item.title}</p>
+                          </div>
+                        </div>
+
+                        {/* Number Index */}
+                        <div className="absolute bottom-2 right-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-mono text-white/90 group-hover:opacity-0 transition-opacity">
+                          0{itemIdx + 1}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Right: Phone Mockup Showcase */}
+                  <div className="lg:col-span-5 flex flex-col items-center justify-center lg:sticky lg:top-28">
+                    <div
+                      onClick={() =>
+                        openLightbox(
+                          `${category.title} — ${category.showcaseCaption || 'Preview Mockup'}`,
+                          [category.showcaseImage, ...category.items.map((i) => i.image)],
+                          0
+                        )
+                      }
+                      className="group relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-full rounded-3xl bg-gradient-to-br from-[#F4F6FA] via-[#FAFAFA] to-[#EEF2F7] border border-neutral-200/80 p-5 sm:p-6 flex flex-col items-center justify-center cursor-pointer hover:shadow-xl transition-all duration-300"
+                    >
+                      <img
+                        src={category.showcaseImage}
+                        alt={category.showcaseCaption || category.title}
+                        className="w-full max-h-[540px] object-contain drop-shadow-2xl group-hover:scale-[1.02] transition-transform duration-500 ease-out"
+                        loading="lazy"
+                      />
+                      {category.showcaseCaption && (
+                        <div className="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-neutral-200/80 text-[11px] font-semibold text-[#0A213D] shadow-2xs">
+                          <Share2 className="w-3.5 h-3.5 text-[#FFB800]" />
+                          <span>{category.showcaseCaption}</span>
+                        </div>
                       )}
-                      loading="lazy"
-                    />
-
-                    {/* Subtle dark gradient overlay on hover */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-between p-4 text-white">
-                      <div className="self-end bg-white/95 text-[#0A213D] p-2 rounded-full shadow-md">
-                        <Maximize2 className="w-3.5 h-3.5" />
-                      </div>
-                      <div>
-                        <span className="text-[10px] font-mono text-[#FFB800] uppercase font-bold tracking-wider">
-                          {item.categoryTag}
-                        </span>
-                        <p className="text-sm font-bold leading-tight mt-0.5">{item.title}</p>
-                      </div>
-                    </div>
-
-                    {/* Category Tag Badge */}
-                    <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono text-white/95 group-hover:opacity-0 transition-opacity">
-                      {item.categoryTag}
-                    </div>
-
-                    {/* Number Index */}
-                    <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-mono text-white/90 group-hover:opacity-0 transition-opacity">
-                      0{itemIdx + 1}
                     </div>
                   </div>
-                ))}
-              </div>
+                </div>
+              ) : (
+                <div className={cn('grid gap-6', category.gridCols || 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3')}>
+                  {category.items.map((item, itemIdx) => (
+                    <div
+                      key={item.id}
+                      onClick={() =>
+                        openLightbox(
+                          `${category.title} — ${item.title}`,
+                          category.items.map((i) => i.image),
+                          itemIdx
+                        )
+                      }
+                      className={cn(
+                        'group relative rounded-2xl overflow-hidden border border-neutral-200/90 shadow-2xs hover:shadow-xl transition-all duration-300 cursor-pointer hover:-translate-y-0.5',
+                        category.cardAspect || 'aspect-[4/5] bg-neutral-900'
+                      )}
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className={cn(
+                          'w-full h-full group-hover:scale-103 transition-transform duration-500 ease-out',
+                          category.imageFit || 'object-cover'
+                        )}
+                        loading="lazy"
+                      />
+
+                      {/* Subtle dark gradient overlay on hover */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col justify-between p-4 text-white">
+                        <div className="self-end bg-white/95 text-[#0A213D] p-2 rounded-full shadow-md">
+                          <Maximize2 className="w-3.5 h-3.5" />
+                        </div>
+                        <div>
+                          <span className="text-[10px] font-mono text-[#FFB800] uppercase font-bold tracking-wider">
+                            {item.categoryTag}
+                          </span>
+                          <p className="text-sm font-bold leading-tight mt-0.5">{item.title}</p>
+                        </div>
+                      </div>
+
+                      {/* Category Tag Badge */}
+                      <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-mono text-white/95 group-hover:opacity-0 transition-opacity">
+                        {item.categoryTag}
+                      </div>
+
+                      {/* Number Index */}
+                      <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-mono text-white/90 group-hover:opacity-0 transition-opacity">
+                        0{itemIdx + 1}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </motion.section>
           ))}
         </div>
@@ -758,10 +832,16 @@ export default function ProjectDesignDetail() {
         )}
       </AnimatePresence>
 
-      {/* Minimal Footer */}
-      <footer className="border-t border-neutral-200 py-8 bg-[#0A213D] text-white text-center text-xs">
-        <p>&copy; {new Date().getFullYear()} Aji. Hak cipta dilindungi.</p>
-      </footer>
+      {/* Footer with Social Icons */}
+      <Footer
+        subtitle="Visual & Digital Designer — Graphic, Branding & Editorial Design"
+        links={[
+          { label: 'Beranda', to: '/' },
+          { label: '3D Layout', to: '/work/3d-portfolio' },
+          { label: 'Website', to: '/work/website-portfolio' },
+          { label: 'Kontak', to: '/#contact' },
+        ]}
+      />
     </div>
   )
 }

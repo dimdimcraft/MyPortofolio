@@ -1,5 +1,10 @@
 // Data portofolio Web Development & Website Projects
 // Sesuai spesifikasi prompt: 58 domain archive, 2 featured client projects, personal portfolio, UI concepts & tools
+import cabinFurniturePreview from '../assets/WEB/cabin-furniture.webp'
+import tunasalqudsPreview from '../assets/WEB/tunasalquds.webp'
+import wonderkindPreview from '../assets/WEB/wonderkind2027.webp'
+import quproindonesiaPreview from '../assets/WEB/quproindonesia.webp'
+import vohTiketquPreview from '../assets/WEB/voh-tiketqu.webp'
 
 export const websiteHeroStats = [
   { label: 'Spesialisasi Bidang', value: 'Web Development', desc: 'CMS & Tata Letak Kustom' },
@@ -10,6 +15,70 @@ export const websiteHeroStats = [
 
 export const featuredWebsites = [
   {
+    id: 'tunas-alquds',
+    name: 'Tunas Al-Quds XI',
+    domain: 'tunasalquds.com',
+    category: 'Website Festival & Kompetisi',
+    platformTags: ['Website Event', 'Pendaftaran Lomba', 'Cek Status', 'Desain Responsif'],
+    description: 'Website resmi festival kompetisi pelajar tahunan Tunas Al-Quds XI (NFBS Lembang). Menghadirkan informasi 33 cabang lomba jenjang SD, SMP, dan SMA, panduan pendaftaran, cek status peserta, serta portal donasi kemanusiaan terintegrasi.',
+    externalUrl: 'https://tunasalquds.com/',
+    previewImage: tunasalqudsPreview,
+    theme: {
+      accent: '#7C3AED',
+      badgeBg: 'bg-violet-50 text-violet-900 border-violet-200',
+      gradient: 'from-[#1E1035] via-[#2D1B54] to-[#170B2B]',
+      highlightColor: '#22D3EE'
+    }
+  },
+  {
+    id: 'wonderkind-2027',
+    name: 'Wonderkind Festival 2027',
+    domain: 'wonderkind2027.com',
+    category: 'Website Festival & Event',
+    platformTags: ['Website Event', 'Festival Nasional', 'Pendaftaran Online', 'Desain Responsif'],
+    description: 'Website resmi Wonderkind Festival 2027 (WOKEFEST) oleh Pesantren Terpadu Darul Qur\'an Mulia bersama QUPRO Indonesia & AKSI. Memuat informasi Wonder Competition, WonderConcert, WonderTalk, serta pendaftaran peserta nasional.',
+    externalUrl: 'https://wonderkind2027.com/',
+    previewImage: wonderkindPreview,
+    theme: {
+      accent: '#F59E0B',
+      badgeBg: 'bg-amber-50 text-amber-900 border-amber-200',
+      gradient: 'from-[#0F172A] via-[#1E293B] to-[#0B1120]',
+      highlightColor: '#FBBF24'
+    }
+  },
+  {
+    id: 'qupro-indonesia',
+    name: 'Qupro Indonesia',
+    domain: 'quproindonesia.id',
+    category: 'Website Company Profile & EO',
+    platformTags: ['Company Profile', 'Event Organizer', 'Portofolio Interaktif', 'Desain Responsif'],
+    description: 'Website company profile resmi Qupro Indonesia sebagai mitra Event Organizer & Event Management profesional. Menampilkan layanan konsep, produksi panggung, multimedia, serta portofolio acara nasional seperti Rakernas PKS, Milad HNI, dan BRIN.',
+    externalUrl: 'https://quproindonesia.id/',
+    previewImage: quproindonesiaPreview,
+    theme: {
+      accent: '#DC2626',
+      badgeBg: 'bg-rose-50 text-rose-900 border-rose-200',
+      gradient: 'from-[#1F0B0B] via-[#361212] to-[#160808]',
+      highlightColor: '#EF4444'
+    }
+  },
+  {
+    id: 'voice-of-humanity',
+    name: 'Voice of Humanity (TiketQu)',
+    domain: 'voh.tiketqu.pro',
+    category: 'Website Ticketing & Konser',
+    platformTags: ['Ticketing System', 'Konser Amal', 'Landing Page Event', 'Desain Responsif'],
+    description: 'Website resmi Voice of Humanity (Nasyid Nusantara Awards & Konser Antar Bangsa) untuk Indonesia & Palestina. Menyajikan informasi pengisi acara lintas negara, jadwal & lokasi acara, pemutaran audio latar, serta sistem pemesanan tiket online.',
+    externalUrl: 'https://voh.tiketqu.pro/',
+    previewImage: vohTiketquPreview,
+    theme: {
+      accent: '#D97706',
+      badgeBg: 'bg-amber-50 text-amber-900 border-amber-200',
+      gradient: 'from-[#12100B] via-[#241E12] to-[#0D0B07]',
+      highlightColor: '#F59E0B'
+    }
+  },
+  {
     id: 'cabin-furniture',
     name: 'Cabin Furniture',
     domain: 'cabinafurniture.com',
@@ -17,6 +86,7 @@ export const featuredWebsites = [
     platformTags: ['WordPress', 'Elementor', 'Desain Responsif', 'Katalog Produk'],
     description: 'Proyek website bisnis di bidang furnitur dan kerajinan kayu. Dirancang dengan fokus pada presentasi katalog produk berkualitas tinggi, kurasi koleksi interior ruang, serta kemudahan navigasi bagi calon pembeli furnitur residensial maupun komersial.',
     externalUrl: 'https://cabinafurniture.com/',
+    previewImage: cabinFurniturePreview,
     highlights: [
       'Showcase Galeri Koleksi Furnitur & Woodcraft',
       'Layout Katalog Produk Responsif untuk Mobile & Desktop',
@@ -28,27 +98,6 @@ export const featuredWebsites = [
       badgeBg: 'bg-amber-50 text-amber-900 border-amber-200',
       gradient: 'from-[#1A1612] via-[#2A231C] to-[#17130F]',
       highlightColor: '#F59E0B'
-    }
-  },
-  {
-    id: 'branz-mega-kuningan',
-    name: 'Apartemen Branz Mega Kuningan',
-    domain: 'apartemenbranzmegakuningan.com',
-    category: 'Website Properti & Apartemen',
-    platformTags: ['WordPress', 'Elementor', 'Lead Generation', 'Presentasi Virtual'],
-    description: 'Proyek website properti untuk informasi dan presentasi unit apartemen. Mengusung arsitektur visual mewah kelas premium untuk merefleksikan hunian prestisius di kawasan segitiga emas Jakarta, lengkap dengan denah unit, fasilitas apartemen, dan formulir perolehan prospek (lead capture) bagi agen properti.',
-    externalUrl: 'https://apartemenbranzmegakuningan.com/',
-    highlights: [
-      'Presentasi Fasilitas Mewah & Peta Lokasi Segitiga Emas',
-      'Spesifikasi Tipe Unit & Floorplan Interaktif',
-      'Formulir Lead Capture Penjadwalan Private Show Unit',
-      'Desain Tipografi Modern Sesuai Citra Hunian Kelas Atas'
-    ],
-    theme: {
-      accent: '#0284C7',
-      badgeBg: 'bg-sky-50 text-sky-900 border-sky-200',
-      gradient: 'from-[#0B1526] via-[#10223E] to-[#0A172D]',
-      highlightColor: '#38BDF8'
     }
   }
 ]

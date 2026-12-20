@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight, Box, Palette, Globe, Layers, CheckCircle2 } from 'lucide-react'
 import { projectsData } from '../data/projects'
 import Navbar from '../components/layout/Navbar'
+import Footer from '../components/layout/Footer'
 
 export default function ProjectDetail() {
   const { slug } = useParams()
@@ -157,10 +158,16 @@ export default function ProjectDetail() {
 
       </main>
 
-      {/* Minimal Footer */}
-      <footer className="border-t border-neutral-200 py-8 bg-[#0A213D] text-white text-center text-xs">
-        <p>&copy; {new Date().getFullYear()} Aji. All rights reserved.</p>
-      </footer>
+      {/* Minimal Footer with Social Icons */}
+      <Footer
+        links={[
+          { label: 'Beranda', to: '/' },
+          { label: '3D Layout', to: '/work/3d-portfolio' },
+          { label: 'Design', to: '/work/design-portfolio' },
+          { label: 'Website', to: '/work/website-portfolio' },
+          { label: 'Kontak', to: '/#contact' },
+        ]}
+      />
     </div>
   )
 }

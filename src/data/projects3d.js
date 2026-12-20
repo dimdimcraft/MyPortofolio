@@ -1,4 +1,4 @@
-// Data dan aset 6 Project 3D dari folder src/assets/3D
+// Data dan aset Project 3D dari folder src/assets/3D
 
 // BALAIRUNG UI
 import balairung1 from '../assets/3D/BALAIRUNG UI/1.webp'
@@ -29,6 +29,11 @@ import silat3 from '../assets/3D/PADEPOKAN PENCAK SILAT TMII/Enscape_2026-10-12-
 import gelanggang1 from '../assets/3D/TAMAN BUKIT GELANGGANG/Enscape_2026-10-12-10-42-10.webp'
 import gelanggang2 from '../assets/3D/TAMAN BUKIT GELANGGANG/Enscape_2026-10-12-10-43-16.webp'
 import gelanggang3 from '../assets/3D/TAMAN BUKIT GELANGGANG/Enscape_2026-10-12-10-43-59.webp'
+
+// RAKERNAS PKS
+import rakernas1 from '../assets/3D/RAKERNAS PKS/1.webp'
+import rakernas2 from '../assets/3D/RAKERNAS PKS/2.webp'
+import rakernas3 from '../assets/3D/RAKERNAS PKS/3.webp'
 
 export const projects3DData = [
   {
@@ -149,6 +154,26 @@ export const projects3DData = [
       'Panggung semi-permanen dengan atap kanopi melengkung modern',
       'Penataan sirkulasi pengunjung terpadu antara panggung dan bazar',
       'Simulasi pencahayaan malam hari dengan ambient floodlight'
+    ]
+  },
+  {
+    id: 'rakernas-pks',
+    slug: 'rakernas-pks',
+    title: 'Rakernas PKS (Grand Mercure Harmoni)',
+    location: 'Grand Mercure Harmoni, Jakarta Pusat',
+    category: 'Konferensi Nasional & Tata Ruang Ballroom',
+    year: '2025',
+    shortDesc: 'Visualisasi 3D tata ruang ballroom utama, panggung konferensi, area orkestra, serta gerbang foyer & registrasi Rakernas PKS di Grand Mercure Harmoni Jakarta.',
+    context: 'Perancangan spatial 3D untuk Rapat Kerja Nasional (Rakernas) Partai Keadilan Sejahtera di Ballroom Grand Mercure Harmoni Jakarta. Mencakup desain panggung utama multi-level dengan layar LED lebar dan wing panel, riser paduan suara, panggung mini orkestra di sisi kanan, penataan ratusan kursi peserta, serta area foyer dengan photobooth dan meja registrasi.',
+    tools: ['SketchUp', 'Enscape 3D'],
+    scale: '1:1 Skala Ballroom & Foyer',
+    venueType: 'Hotel Ballroom & Area Foyer Konferensi',
+    coverImage: rakernas1,
+    images: [rakernas1, rakernas2, rakernas3],
+    highlights: [
+      'Panggung utama lebar dengan backdrop LED, side wings, dan rigging lighting',
+      'Riser paduan suara, area mini orkestra, serta penataan kursi ballroom terstruktur',
+      'Desain gerbang entrance foyer, photobooth heksagonal, dan meja registrasi'
     ]
   }
 ]
